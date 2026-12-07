@@ -10,7 +10,8 @@
         "reveal": "always",
         "focus": false,
         "panel": "shared",
-        "clear": true
+        "clear": false,
+        "showReuseMessage": false
     },
 
     "tasks": [
@@ -26,6 +27,9 @@
                 "-Compiler", "gcc",
                 "-Configuration", "Debug"
             ],
+            "presentation": {
+                "clear": true
+            },
             "problemMatcher": ["$gcc"],
             "group": {
                 "kind": "build",
