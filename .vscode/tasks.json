@@ -1,0 +1,171 @@
+{
+    "version": "2.0.0",
+
+    "options": {
+        "cwd": "${workspaceFolder}"
+    },
+
+    "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "clear": true
+    },
+
+    "tasks": [
+        // GCC Debug
+        {
+            "label": "Build: GCC Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler", "gcc",
+                "-Configuration", "Debug"
+            ],
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build project using GCC in Debug mode"
+        },
+
+        // GCC Release
+        {
+            "label": "Build: GCC Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler", "gcc",
+                "-Configuration", "Release"
+            ],
+            "problemMatcher": ["$gcc"],
+            "group": "build",
+            "detail": "Build project using GCC in Release mode"
+        },
+
+        // Clang Debug
+        {
+            "label": "Build: Clang Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler", "clang",
+                "-Configuration", "Debug"
+            ],
+            "problemMatcher": ["$gcc"],
+            "group": "build",
+            "detail": "Build project using Clang in Debug mode"
+        },
+
+        // Clang Release
+        {
+            "label": "Build: Clang Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler", "clang",
+                "-Configuration", "Release"
+            ],
+            "problemMatcher": ["$gcc"],
+            "group": "build",
+            "detail": "Build project using Clang in Release mode"
+        },
+
+        // Select compiler and configuration
+        {
+            "label": "Build: Select configuration",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler", "${input:compiler}",
+                "-Configuration", "${input:configuration}"
+            ],
+            "problemMatcher": ["$gcc"],
+            "group": "build",
+            "detail": "Select compiler and build configuration"
+        },
+
+        // Build all configurations
+        {
+            "label": "Build: All",
+            "dependsOn": [
+                "Build: GCC Debug",
+                "Build: GCC Release",
+                "Build: Clang Debug",
+                "Build: Clang Release"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "Build all compiler configurations"
+        },
+
+        // Clean
+        {
+            "label": "Clean",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/build.ps1",
+                "-Clean"
+            ],
+            "problemMatcher": [],
+            "detail": "Remove all build output files"
+        },
+
+        // Rebuild all configurations
+        {
+            "label": "Rebuild: All",
+            "dependsOn": [
+                "Clean",
+                "Build: All"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "Clean and rebuild all configurations"
+        }
+    ],
+
+    "inputs": [
+        {
+            "id": "compiler",
+            "type": "pickString",
+            "description": "Select compiler",
+            "options": [
+                "gcc",
+                "clang"
+            ],
+            "default": "gcc"
+        },
+        {
+            "id": "configuration",
+            "type": "pickString",
+            "description": "Select build configuration",
+            "options": [
+                "Debug",
+                "Release"
+            ],
+            "default": "Debug"
+        }
+    ]
+}

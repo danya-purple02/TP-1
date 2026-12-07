@@ -1,0 +1,102 @@
+{
+    "version": "0.2.0",
+
+    "configurations": [
+        // GCC Debug
+        {
+            "name": "GCC: Debug (x64)",
+            "type": "cppdbg",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/build/gcc/x64/Debug/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "environment": [],
+
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+
+            "preLaunchTask": "Build: GCC Debug"
+        },
+
+        // GCC Release
+        {
+            "name": "GCC: Release (x64)",
+            "type": "cppdbg",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/build/gcc/x64/Release/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "environment": [],
+
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+
+            "preLaunchTask": "Build: GCC Release"
+        },
+
+        // Clang Debug
+        {
+            "name": "Clang: Debug (x64)",
+            "type": "lldb",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/build/clang/x64/Debug/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+
+            "stopOnEntry": false,
+            "terminal": "integrated",
+
+            "preLaunchTask": "Build: Clang Debug"
+        },
+
+        // Clang Release
+        {
+            "name": "Clang: Release (x64)",
+            "type": "lldb",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/build/clang/x64/Release/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+
+            "stopOnEntry": false,
+            "terminal": "integrated",
+
+            "preLaunchTask": "Build: Clang Release"
+        }
+    ],
+
+    "inputs": [
+        {
+            "id": "documentPath",
+            "type": "promptString",
+            "description": "Enter Markdown document path",
+            "default": "data/example.md"
+        }
+    ]
+}
