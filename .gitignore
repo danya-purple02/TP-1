@@ -1,0 +1,39 @@
+# Build directories
+/build/
+
+# Compiled files
+*.exe
+*.dll
+*.lib
+*.a
+*.o
+*.obj
+*.so
+
+# Debug information
+*.pdb
+*.ilk
+*.dmp
+
+# Generated intermediate files
+*.ii
+*.s
+*.d
+
+# Cache
+/.cache/
+/.vs/
+ipch/
+compile_commands.json
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
