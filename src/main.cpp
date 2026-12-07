@@ -27,14 +27,14 @@ struct ElementPrinter
 
     void operator()(const OrderedList& list) const
     {
-        if (!list.validNumbering)
-        {
-            std::cerr << "Warning: invalid ordered list numbering." << '\n';
-        }
+        std::cout << std::left << std::setw(12) << "olst"
+                  << "[items: " << list.items.size() << ", numbering: " << (list.validNumbering ? "valid" : "invalid")
+                  << "]\n";
 
         for (auto it = list.items.cbegin(); it != list.items.cend(); ++it)
         {
-            std::cout << std::left << std::setw(12) << "olst_item" << it->number << ". " << it->content << '\n';
+            std::cout << "    " << std::left << std::setw(12) << "olst_item" << it->number << ". " << it->content
+                      << '\n';
         }
     }
 };

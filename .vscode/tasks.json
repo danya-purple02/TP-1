@@ -147,6 +147,90 @@
             "problemMatcher": [],
             "group": "build",
             "detail": "Clean and rebuild all configurations"
+        },
+
+
+
+        // Test GCC Debug
+        {
+            "label": "Test: GCC Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler", "gcc",
+                "-Configuration", "Debug"
+            ],
+            "dependsOn": "Build: GCC Debug",
+            "problemMatcher": [],
+            "detail": "Test GCC Debug configuration"
+        },
+
+        // Test GCC Release
+        {
+            "label": "Test: GCC Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler", "gcc",
+                "-Configuration", "Release"
+            ],
+            "dependsOn": "Build: GCC Release",
+            "problemMatcher": [],
+            "detail": "Test GCC Release configuration"
+        },
+
+        // Test Clang Debug
+        {
+            "label": "Test: Clang Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler", "clang",
+                "-Configuration", "Debug"
+            ],
+            "dependsOn": "Build: Clang Debug",
+            "problemMatcher": [],
+            "detail": "Test Clang Debug configuration"
+        },
+
+        // Test Clang Release
+        {
+            "label": "Test: Clang Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler", "clang",
+                "-Configuration", "Release"
+            ],
+            "dependsOn": "Build: Clang Release",
+            "problemMatcher": [],
+            "detail": "Test Clang Release configuration"
+        },
+
+        // Test all configurations
+        {
+            "label": "Test: All",
+            "dependsOn": [
+                "Test: GCC Debug",
+                "Test: GCC Release",
+                "Test: Clang Debug",
+                "Test: Clang Release"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "detail": "Test all compiler configurations"
         }
     ],
 
