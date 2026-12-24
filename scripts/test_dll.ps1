@@ -121,7 +121,7 @@ function Invoke-DllTests
             Move-Item -LiteralPath $TestLoadTime -Destination "$TestLoadTime.disabled"
             try
             {
-                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data/headings.md")
+                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data")
                 # STATUS_DLL_NOT_FOUND (0xC0000135) as a signed 32-bit process exit code.
                 Assert-DllTest ($Result.ExitCode -eq -1073741515 -and $Result.Output -eq "") `
                     "Expected STATUS_DLL_NOT_FOUND; received $($Result.ExitCode). $($Result.Error)"
@@ -136,7 +136,7 @@ function Invoke-DllTests
             Move-Item -LiteralPath $TestRuntime -Destination "$TestRuntime.disabled"
             try
             {
-                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data/headings.md")
+                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data")
                 Assert-DllTest ($Result.ExitCode -eq 3 -and $Result.Output -eq "" -and
                     $Result.Error.StartsWith("Failed to load runtime.dll")) `
                     "Unexpected result: $($Result.ExitCode). $($Result.Error)"
@@ -152,7 +152,7 @@ function Invoke-DllTests
             try
             {
                 Copy-Item -LiteralPath $SameArchFixture -Destination $TestRuntime
-                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data/headings.md")
+                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data")
                 Assert-DllTest ($Result.ExitCode -eq 3 -and $Result.Output -eq "" -and
                     $Result.Error.StartsWith("Failed to resolve runtime.dll function: parseDocument")) `
                     "Unexpected result: $($Result.ExitCode). $($Result.Error)"
@@ -169,7 +169,7 @@ function Invoke-DllTests
             try
             {
                 Copy-Item -LiteralPath $OtherArchFixture -Destination $TestRuntime
-                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data/headings.md")
+                $Result = Invoke-Parser -ExecutablePath $TestExe -Arguments @("data")
                 Assert-DllTest ($Result.ExitCode -eq 3 -and $Result.Output -eq "" -and
                     $Result.Error.StartsWith("Failed to load runtime.dll (Win32 error: 193)")) `
                     "Expected ERROR_BAD_EXE_FORMAT (193); received $($Result.ExitCode). $($Result.Error)"

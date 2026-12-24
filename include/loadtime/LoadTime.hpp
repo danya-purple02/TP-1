@@ -18,6 +18,7 @@ struct DocumentHandle;
 
 extern "C"
 {
+// filePath is a null-terminated UTF-8 path.
 // The output must not contain a previously owned handle.
 LOADTIME_API LibraryStatus LOADTIME_CALL openDocument(
     const char* filePath, DocumentHandle** document, LibraryError* error) noexcept;

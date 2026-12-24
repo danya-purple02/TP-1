@@ -142,7 +142,8 @@ $RunTimeArgs = $CompilerArgs + @(
     $RunTimeDll
 )
 
-$ApplicationArgs = $CompilerArgs + $ApplicationSources + @(
+# Use the Unicode console entry point (wmain) for the application only.
+$ApplicationArgs = $CompilerArgs + @("-municode") + $ApplicationSources + @(
     $LoadTimeImportLibrary
     "-o"
     $OutputFile

@@ -1,10 +1,11 @@
 #include "loadtime/Document.hpp"
 
+#include <filesystem>
 #include <ios>
 #include <utility>
 
 Document::Document(const std::string& filePath)
-    : file(filePath, std::ios::binary)
+    : file(std::filesystem::path(std::u8string(filePath.begin(), filePath.end())), std::ios::binary)
 {
     if (!file.is_open())
     {
