@@ -1,3 +1,4 @@
+#include "app/ConcurrentDocumentProcessor.hpp"
 #include "app/DocumentClient.hpp"
 #include "app/DocumentDiscovery.hpp"
 #include "app/RuntimeLibrary.hpp"
@@ -75,20 +76,23 @@ int main(int argc, char* argv[])
         }
 
         const RuntimeLibrary parser;
+        const auto results = ConcurrentDocumentProcessor::process(documents, parser);
         const ElementPrinter printer;
         std::size_t succeeded = 0;
         int exitCode = 0;
 
-        // Temporary sequential implementation: replace with workers in the next stage.
-        for (auto it = documents.cbegin(); it != documents.cend(); ++it)
+        // Print results in the original sorted order after all workers have joined.
+        for (std::size_t index = 0; index < documents.size(); ++index)
         {
-            const auto name = displayPath(it->filename());
+            const auto name = displayPath(documents[index].filename());
+            const auto& result = results[index];
             try
             {
-                // The existing DLL accepts a narrow native path.
-                const auto filePath = it->string();
-                const DocumentClient document(filePath.c_str());
-                const auto elements = parser.parse(document.getLines());
+                if (result.error)
+                {
+                    std::rethrow_exception(result.error);
+                }
+                const auto& elements = result.elements;
 
                 std::cout << "=== Document: " << name << " ===\n";
                 for (auto element = elements.cbegin(); element != elements.cend(); ++element)
@@ -111,6 +115,11 @@ int main(int argc, char* argv[])
             catch (const std::exception& exception)
             {
                 std::cerr << "Processing error [" << name << "]: " << exception.what() << '\n';
+                exitCode = 3;
+            }
+            catch (...)
+            {
+                std::cerr << "Unknown processing error [" << name << "]\n";
                 exitCode = 3;
             }
         }
