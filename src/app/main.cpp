@@ -1,9 +1,13 @@
 #include "app/DocumentClient.hpp"
+#include "app/DocumentDiscovery.hpp"
 #include "app/RuntimeLibrary.hpp"
 
-#include <iostream>
-#include <iomanip>
+#include <algorithm>
 #include <exception>
+#include <filesystem>
+#include <iomanip>
+#include <iostream>
+#include <string>
 #include <variant>
 
 #ifdef _WIN32
@@ -12,6 +16,8 @@
 
 namespace
 {
+namespace fs = std::filesystem;
+
 struct ElementPrinter
 {
     void operator()(const Header& header) const
@@ -37,6 +43,12 @@ struct ElementPrinter
         }
     }
 };
+
+std::string displayPath(const fs::path& path)
+{
+    const auto text = path.u8string();
+    return std::string(text.begin(), text.end());
+}
 } // namespace
 
 int main(int argc, char* argv[])
@@ -45,35 +57,73 @@ int main(int argc, char* argv[])
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    // Validate command-line arguments
     if (argc != 2)
     {
-        std::cerr << "Usage: MarkdownParser.exe <document.md>" << '\n';
-
+        std::cerr << "Usage: MarkdownParser.exe <directory>" << '\n';
         return 1;
     }
 
     try
     {
-        // Read document using the load-time library
-        const DocumentClient document(argv[1]);
+        const fs::path directory(argv[1]);
+        const auto documents = DocumentDiscovery::findDocuments(directory);
 
-        // Load the run-time library and parse the document
-        const RuntimeLibrary parser;
-
-        const auto elements = parser.parse(document.getLines());
-
-        // Print extracted elements
-        const ElementPrinter printer;
-
-        for (auto it = elements.cbegin(); it != elements.cend(); ++it)
+        if (documents.empty())
         {
-            std::visit(printer, *it);
+            std::cout << "No Markdown documents found." << '\n';
+            return 0;
         }
+
+        const RuntimeLibrary parser;
+        const ElementPrinter printer;
+        std::size_t succeeded = 0;
+        int exitCode = 0;
+
+        // Temporary sequential implementation: replace with workers in the next stage.
+        for (auto it = documents.cbegin(); it != documents.cend(); ++it)
+        {
+            const auto name = displayPath(it->filename());
+            try
+            {
+                // The existing DLL accepts a narrow native path.
+                const auto filePath = it->string();
+                const DocumentClient document(filePath.c_str());
+                const auto elements = parser.parse(document.getLines());
+
+                std::cout << "=== Document: " << name << " ===\n";
+                for (auto element = elements.cbegin(); element != elements.cend(); ++element)
+                {
+                    std::visit(printer, *element);
+                }
+                std::cout << '\n';
+                ++succeeded;
+            }
+            catch (const DocumentError& exception)
+            {
+                std::cerr << "Document error [" << name << "]: " << exception.what() << '\n';
+                exitCode = std::max(exitCode, 2);
+            }
+            catch (const fs::filesystem_error& exception)
+            {
+                std::cerr << "File system error [" << name << "]: " << exception.what() << '\n';
+                exitCode = std::max(exitCode, 2);
+            }
+            catch (const std::exception& exception)
+            {
+                std::cerr << "Processing error [" << name << "]: " << exception.what() << '\n';
+                exitCode = 3;
+            }
+        }
+
+        std::cout << "=== Summary ===\n"
+                  << "Processed: " << documents.size() << '\n'
+                  << "Succeeded: " << succeeded << '\n'
+                  << "Failed: " << documents.size() - succeeded << '\n';
+        return exitCode;
     }
-    catch (const DocumentError& exception)
+    catch (const fs::filesystem_error& exception)
     {
-        std::cerr << exception.what() << '\n';
+        std::cerr << "Directory error: " << exception.what() << '\n';
         return 2;
     }
     catch (const std::exception& exception)
@@ -81,6 +131,4 @@ int main(int argc, char* argv[])
         std::cerr << exception.what() << '\n';
         return 3;
     }
-
-    return 0;
 }
