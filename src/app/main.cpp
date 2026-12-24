@@ -52,7 +52,12 @@ std::string displayPath(const fs::path& path)
 }
 } // namespace
 
+// Use the native wide command line on Windows.
+#ifdef _WIN32
+int wmain(int argc, wchar_t* argv[])
+#else
 int main(int argc, char* argv[])
+#endif
 {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);

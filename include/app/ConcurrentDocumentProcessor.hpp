@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <exception>
 #include <filesystem>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -46,7 +47,9 @@ struct DocumentResult
             auto& result = results[index];
             try
             {
-                const auto filePath = documents[index].string();
+                // Pass UTF-8 bytes through the load-time DLL interface.
+                const auto utf8Path = documents[index].u8string();
+                const std::string filePath(utf8Path.begin(), utf8Path.end());
                 const DocumentClient document(filePath.c_str());
                 result.elements = parser.parse(document.getLines());
             }
