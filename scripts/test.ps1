@@ -55,16 +55,33 @@ function Format-List
     }
 }
 
-# Execute the application
+# Suppress Windows loader error dialogs in child processes.
+if (-not ("MarkdownParserTest.NativeMethods" -as [type]))
+{
+    Add-Type -TypeDefinition @'
+using System.Runtime.InteropServices;
+namespace MarkdownParserTest
+{
+    public static class NativeMethods
+    {
+        [DllImport("kernel32.dll")]
+        public static extern uint SetErrorMode(uint mode);
+    }
+}
+'@
+}
+
+# Execute the application or a native test executable
 function Invoke-Parser
 {
     param(
-        [string[]]$Arguments = @()
+        [string[]]$Arguments = @(),
+        [string]$ExecutablePath = $Executable
     )
 
     $StartInfo = New-Object System.Diagnostics.ProcessStartInfo
 
-    $StartInfo.FileName = $Executable
+    $StartInfo.FileName = $ExecutablePath
     $StartInfo.Arguments = $Arguments -join " "
     $StartInfo.WorkingDirectory = $ProjectDir
 
@@ -82,10 +99,25 @@ function Invoke-Parser
 
     try
     {
-        [void]$Process.Start()
+        $PreviousMode = [MarkdownParserTest.NativeMethods]::SetErrorMode(0x8003)
+        try
+        {
+            [void]$Process.Start()
+        }
+        finally
+        {
+            [void][MarkdownParserTest.NativeMethods]::SetErrorMode($PreviousMode)
+        }
 
         $OutputTask = $Process.StandardOutput.ReadToEndAsync()
         $ErrorTask = $Process.StandardError.ReadToEndAsync()
+
+        if (!$Process.WaitForExit(30000))
+        {
+            $Process.Kill()
+            $Process.WaitForExit()
+            throw "Process timed out: $ExecutablePath"
+        }
 
         $Process.WaitForExit()
 
@@ -356,6 +388,10 @@ else
 {
     $Failed++
 }
+
+# DLL-specific testing
+. (Join-Path $PSScriptRoot "test_dll.ps1")
+Invoke-DllTests
 
 # Final test results
 Write-Host ""
