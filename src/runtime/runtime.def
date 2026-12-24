@@ -1,0 +1,8 @@
+LIBRARY runtime
+
+EXPORTS
+    parseDocument
+    getElementCount
+    getElement
+    getListItem
+    releaseResult

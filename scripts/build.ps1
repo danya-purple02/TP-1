@@ -47,6 +47,8 @@ $OutputDir = Join-Path $BuildDir "$Compiler/$Architecture/$Configuration"
 $OutputFile = Join-Path $OutputDir "MarkdownParser.exe"
 $LoadTimeDll = Join-Path $OutputDir "loadtime.dll"
 $LoadTimeImportLibrary = Join-Path $OutputDir "libloadtime.dll.a"
+$RunTimeDll = Join-Path $OutputDir "runtime.dll"
+$RunTimeDef = Join-Path $SourceDir "runtime/runtime.def"
 
 # Architecture selection
 $ArchitectureFlag = if ($Architecture -eq "x86")
@@ -99,14 +101,20 @@ $LoadTimeSources = @(
     (Join-Path $SourceDir "loadtime/LoadTime.cpp")
 )
 
-# The parser remains in the executable until the run-time library is added.
+# Source files belonging to the run-time library
+$RunTimeSources = @(
+    (Join-Path $SourceDir "runtime/MarkdownParser.cpp")
+    (Join-Path $SourceDir "runtime/RunTime.cpp")
+)
+
+# Source files belonging to the application
 $ApplicationSources = @(
     (Join-Path $SourceDir "app/main.cpp")
     (Join-Path $SourceDir "app/DocumentClient.cpp")
-    (Join-Path $SourceDir "runtime/MarkdownParser.cpp")
+    (Join-Path $SourceDir "app/RuntimeLibrary.cpp")
 )
 
-foreach ($SourceFile in ($LoadTimeSources + $ApplicationSources))
+foreach ($SourceFile in ($LoadTimeSources + $RunTimeSources + $ApplicationSources + @($RunTimeDef)))
 {
     if (!(Test-Path -LiteralPath $SourceFile -PathType Leaf))
     {
@@ -124,6 +132,14 @@ $LoadTimeArgs = $CompilerArgs + @(
     "-o"
     $LoadTimeDll
     "-Wl,--out-implib,$LoadTimeImportLibrary"
+)
+
+$RunTimeArgs = $CompilerArgs + @(
+    "-shared"
+) + $RunTimeSources + @(
+    $RunTimeDef
+    "-o"
+    $RunTimeDll
 )
 
 $ApplicationArgs = $CompilerArgs + $ApplicationSources + @(
@@ -190,7 +206,7 @@ Write-Host "Project:       MarkdownParser"
 Write-Host "Compiler:      $CompilerExe"
 Write-Host "Architecture:  $Architecture"
 Write-Host "Configuration: $Configuration"
-Write-Host "Source files:  $($LoadTimeSources.Count + $ApplicationSources.Count)"
+Write-Host "Source files:  $($LoadTimeSources.Count + $RunTimeSources.Count + $ApplicationSources.Count)"
 Write-Host "Output:        $OutputDir"
 Write-Host "========================================"
 Write-Host ""
@@ -204,7 +220,7 @@ try
     $env:PATH = Get-ToolchainPath -Directories @($Toolchain.CompilerBin)
 
     # Build the load-time DLL and its import library.
-    Write-Host "[1/2] Building loadtime.dll..."
+    Write-Host "[1/3] Building loadtime.dll..."
     & $CompilerExe @LoadTimeArgs
     $ExitCode = $LASTEXITCODE
 
@@ -222,8 +238,24 @@ try
         }
     }
 
-    # Link the application against the import library.
-    Write-Host "[2/2] Building MarkdownParser.exe..."
+    # Build the explicitly loaded DLL using its module-definition file.
+    Write-Host "[2/3] Building runtime.dll..."
+    & $CompilerExe @RunTimeArgs
+    $ExitCode = $LASTEXITCODE
+
+    if ($ExitCode -ne 0)
+    {
+        Write-Host "Build failed: runtime.dll" -ForegroundColor Red
+        exit $ExitCode
+    }
+
+    if (!(Test-Path -LiteralPath $RunTimeDll -PathType Leaf))
+    {
+        throw "Build output not found: $RunTimeDll"
+    }
+
+    # Link the application against the load-time import library only.
+    Write-Host "[3/3] Building MarkdownParser.exe..."
     & $CompilerExe @ApplicationArgs
     $ExitCode = $LASTEXITCODE
 
@@ -248,11 +280,19 @@ try
 
     Write-Host "Verified load-time dependency: loadtime.dll"
 
-    # Inspect both modules, since the DLL may have additional dependencies.
+    if ($Imports -match '^\s*DLL Name:\s*runtime\.dll\s*$')
+    {
+        throw "The executable must not import runtime.dll."
+    }
+
+    Write-Host "Verified absence of static imports from runtime.dll"
+
+    # Inspect all three modules for toolchain runtime dependencies.
     $Processed = New-Object "System.Collections.Generic.HashSet[string]"
     [void]$Processed.Add("loadtime.dll")
+    [void]$Processed.Add("runtime.dll")
 
-    foreach ($Binary in @($LoadTimeDll, $OutputFile))
+    foreach ($Binary in @($LoadTimeDll, $RunTimeDll, $OutputFile))
     {
         Copy-RuntimeDependencies `
             -Binary $Binary `

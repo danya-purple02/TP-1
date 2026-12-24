@@ -1,5 +1,5 @@
 #include "app/DocumentClient.hpp"
-#include "runtime/MarkdownParser.hpp"
+#include "app/RuntimeLibrary.hpp"
 
 #include <iostream>
 #include <iomanip>
@@ -58,8 +58,8 @@ int main(int argc, char* argv[])
         // Read document using the load-time library
         const DocumentClient document(argv[1]);
 
-        // Parse document
-        const MarkdownParser parser;
+        // Load the run-time library and parse the document
+        const RuntimeLibrary parser;
 
         const auto elements = parser.parse(document.getLines());
 
