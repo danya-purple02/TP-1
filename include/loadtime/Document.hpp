@@ -1,5 +1,6 @@
 #pragma once
 
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -12,5 +13,6 @@ public:
     const std::vector<std::string>& getLines() const noexcept;
 
 private:
+    std::ifstream file;
     std::vector<std::string> lines;
 };

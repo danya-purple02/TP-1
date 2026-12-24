@@ -1,26 +1,20 @@
 {
     "version": "0.2.0",
-
     "configurations": [
-        // GCC Debug
         {
             "name": "GCC: Debug (x64)",
             "type": "cppdbg",
             "request": "launch",
-
             "program": "${workspaceFolder}/build/gcc/x64/Debug/MarkdownParser.exe",
             "args": [
                 "${input:documentPath}"
             ],
             "cwd": "${workspaceFolder}",
-
             "stopAtEntry": false,
             "externalConsole": false,
             "environment": [],
-
             "MIMode": "gdb",
             "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
-
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing",
@@ -28,69 +22,130 @@
                     "ignoreFailures": true
                 }
             ],
-
-            "preLaunchTask": "Build: GCC Debug"
+            "preLaunchTask": "Build: GCC x64 Debug"
         },
-
-        // GCC Release
         {
             "name": "GCC: Release (x64)",
             "type": "cppdbg",
             "request": "launch",
-
             "program": "${workspaceFolder}/build/gcc/x64/Release/MarkdownParser.exe",
             "args": [
                 "${input:documentPath}"
             ],
             "cwd": "${workspaceFolder}",
-
             "stopAtEntry": false,
             "externalConsole": false,
             "environment": [],
-
             "MIMode": "gdb",
             "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
-
-            "preLaunchTask": "Build: GCC Release"
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build: GCC x64 Release"
         },
-
-        // Clang Debug
+        {
+            "name": "GCC: Debug (x86)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/gcc/x86/Debug/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "environment": [],
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build: GCC x86 Debug"
+        },
+        {
+            "name": "GCC: Release (x86)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/gcc/x86/Release/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "environment": [],
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build: GCC x86 Release"
+        },
         {
             "name": "Clang: Debug (x64)",
             "type": "lldb",
             "request": "launch",
-
             "program": "${workspaceFolder}/build/clang/x64/Debug/MarkdownParser.exe",
             "args": [
                 "${input:documentPath}"
             ],
             "cwd": "${workspaceFolder}",
-
             "stopOnEntry": false,
             "terminal": "integrated",
-
-            "preLaunchTask": "Build: Clang Debug"
+            "preLaunchTask": "Build: Clang x64 Debug"
         },
-
-        // Clang Release
         {
             "name": "Clang: Release (x64)",
             "type": "lldb",
             "request": "launch",
-
             "program": "${workspaceFolder}/build/clang/x64/Release/MarkdownParser.exe",
             "args": [
                 "${input:documentPath}"
             ],
             "cwd": "${workspaceFolder}",
-
             "stopOnEntry": false,
             "terminal": "integrated",
-
-            "preLaunchTask": "Build: Clang Release"
+            "preLaunchTask": "Build: Clang x64 Release"
+        },
+        {
+            "name": "Clang: Debug (x86)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/clang/x86/Debug/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "terminal": "integrated",
+            "preLaunchTask": "Build: Clang x86 Debug"
+        },
+        {
+            "name": "Clang: Release (x86)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/clang/x86/Release/MarkdownParser.exe",
+            "args": [
+                "${input:documentPath}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "terminal": "integrated",
+            "preLaunchTask": "Build: Clang x86 Release"
         }
     ],
-
     "inputs": [
         {
             "id": "documentPath",

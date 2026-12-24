@@ -1,9 +1,8 @@
-#include "Document.hpp"
-#include "MarkdownParser.hpp"
+#include "app/DocumentClient.hpp"
+#include "runtime/MarkdownParser.hpp"
 
 #include <iostream>
 #include <iomanip>
-#include <ios>
 #include <exception>
 #include <variant>
 
@@ -56,8 +55,8 @@ int main(int argc, char* argv[])
 
     try
     {
-        // Read document
-        const Document document(argv[1]);
+        // Read document using the load-time library
+        const DocumentClient document(argv[1]);
 
         // Parse document
         const MarkdownParser parser;
@@ -72,16 +71,14 @@ int main(int argc, char* argv[])
             std::visit(printer, *it);
         }
     }
-    catch (const std::ios_base::failure& exception)
+    catch (const DocumentError& exception)
     {
         std::cerr << exception.what() << '\n';
-
         return 2;
     }
     catch (const std::exception& exception)
     {
         std::cerr << exception.what() << '\n';
-
         return 3;
     }
 

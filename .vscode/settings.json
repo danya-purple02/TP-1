@@ -19,6 +19,7 @@
 
     // Clang-tidy
     "C_Cpp.codeAnalysis.clangTidy.enabled": true,
+    "C_Cpp.codeAnalysis.clangTidy.path": "C:/msys64/ucrt64/bin/clang-tidy.exe",
     "C_Cpp.codeAnalysis.runAutomatically": true,
 
     // C
@@ -35,5 +36,6 @@
         "editor.insertSpaces": true,
         "editor.defaultFormatter": "ms-vscode.cpptools",
         "editor.formatOnSave": true
-    }
+    },
+    "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/clang.exe"
 }

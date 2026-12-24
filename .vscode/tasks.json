@@ -1,10 +1,8 @@
 {
     "version": "2.0.0",
-
     "options": {
         "cwd": "${workspaceFolder}"
     },
-
     "presentation": {
         "echo": true,
         "reveal": "always",
@@ -13,130 +11,255 @@
         "clear": false,
         "showReuseMessage": false
     },
-
     "tasks": [
-        // GCC Debug
         {
-            "label": "Build: GCC Debug",
+            "label": "Build: GCC x64 Debug",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/build.ps1",
-                "-Compiler", "gcc",
-                "-Configuration", "Debug"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Debug"
             ],
-            "presentation": {
-                "clear": true
-            },
-            "problemMatcher": ["$gcc"],
+            "problemMatcher": [
+                "$gcc"
+            ],
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Build project using GCC in Debug mode"
+            "detail": "Build GCC x64 Debug configuration",
+            "presentation": {
+                "clear": true
+            }
         },
-
-        // GCC Release
         {
-            "label": "Build: GCC Release",
+            "label": "Build: GCC x64 Release",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/build.ps1",
-                "-Compiler", "gcc",
-                "-Configuration", "Release"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Release"
             ],
-            "problemMatcher": ["$gcc"],
+            "problemMatcher": [
+                "$gcc"
+            ],
             "group": "build",
-            "detail": "Build project using GCC in Release mode"
+            "detail": "Build GCC x64 Release configuration"
         },
-
-        // Clang Debug
         {
-            "label": "Build: Clang Debug",
+            "label": "Build: GCC x86 Debug",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/build.ps1",
-                "-Compiler", "clang",
-                "-Configuration", "Debug"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Debug"
             ],
-            "problemMatcher": ["$gcc"],
+            "problemMatcher": [
+                "$gcc"
+            ],
             "group": "build",
-            "detail": "Build project using Clang in Debug mode"
+            "detail": "Build GCC x86 Debug configuration"
         },
-
-        // Clang Release
         {
-            "label": "Build: Clang Release",
+            "label": "Build: GCC x86 Release",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/build.ps1",
-                "-Compiler", "clang",
-                "-Configuration", "Release"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Release"
             ],
-            "problemMatcher": ["$gcc"],
+            "problemMatcher": [
+                "$gcc"
+            ],
             "group": "build",
-            "detail": "Build project using Clang in Release mode"
+            "detail": "Build GCC x86 Release configuration"
         },
-
-        // Select compiler and configuration
+        {
+            "label": "Build: Clang x64 Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Debug"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "detail": "Build Clang x64 Debug configuration"
+        },
+        {
+            "label": "Build: Clang x64 Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Release"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "detail": "Build Clang x64 Release configuration"
+        },
+        {
+            "label": "Build: Clang x86 Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Debug"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "detail": "Build Clang x86 Debug configuration"
+        },
+        {
+            "label": "Build: Clang x86 Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Release"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "detail": "Build Clang x86 Release configuration"
+        },
         {
             "label": "Build: Select configuration",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/build.ps1",
-                "-Compiler", "${input:compiler}",
-                "-Configuration", "${input:configuration}"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
+                "-Compiler",
+                "${input:compiler}",
+                "-Architecture",
+                "${input:architecture}",
+                "-Configuration",
+                "${input:configuration}"
             ],
-            "problemMatcher": ["$gcc"],
+            "problemMatcher": [
+                "$gcc"
+            ],
             "group": "build",
-            "detail": "Select compiler and build configuration"
+            "presentation": {
+                "clear": true
+            },
+            "detail": "Select compiler, architecture and build configuration"
         },
-
-        // Build all configurations
         {
             "label": "Build: All",
             "dependsOn": [
-                "Build: GCC Debug",
-                "Build: GCC Release",
-                "Build: Clang Debug",
-                "Build: Clang Release"
+                "Build: GCC x64 Debug",
+                "Build: GCC x64 Release",
+                "Build: GCC x86 Debug",
+                "Build: GCC x86 Release",
+                "Build: Clang x64 Debug",
+                "Build: Clang x64 Release",
+                "Build: Clang x86 Debug",
+                "Build: Clang x86 Release"
             ],
             "dependsOrder": "sequence",
             "problemMatcher": [],
-            "group": "build",
-            "detail": "Build all compiler configurations"
+            "detail": "Build all eight configurations",
+            "group": "build"
         },
-
-        // Clean
         {
             "label": "Clean",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/build.ps1",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/build.ps1",
                 "-Clean"
             ],
             "problemMatcher": [],
             "detail": "Remove all build output files"
         },
-
-        // Rebuild all configurations
         {
             "label": "Rebuild: All",
             "dependsOn": [
@@ -145,95 +268,194 @@
             ],
             "dependsOrder": "sequence",
             "problemMatcher": [],
-            "group": "build",
-            "detail": "Clean and rebuild all configurations"
+            "detail": "Clean and rebuild all eight configurations",
+            "group": "build"
         },
-
-
-
-        // Test GCC Debug
         {
-            "label": "Test: GCC Debug",
+            "label": "Test: GCC x64 Debug",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/test.ps1",
-                "-Compiler", "gcc",
-                "-Configuration", "Debug"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Debug"
             ],
-            "dependsOn": "Build: GCC Debug",
+            "dependsOn": "Build: GCC x64 Debug",
             "problemMatcher": [],
-            "detail": "Test GCC Debug configuration"
+            "detail": "Test GCC x64 Debug configuration"
         },
-
-        // Test GCC Release
         {
-            "label": "Test: GCC Release",
+            "label": "Test: GCC x64 Release",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/test.ps1",
-                "-Compiler", "gcc",
-                "-Configuration", "Release"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Release"
             ],
-            "dependsOn": "Build: GCC Release",
+            "dependsOn": "Build: GCC x64 Release",
             "problemMatcher": [],
-            "detail": "Test GCC Release configuration"
+            "detail": "Test GCC x64 Release configuration"
         },
-
-        // Test Clang Debug
         {
-            "label": "Test: Clang Debug",
+            "label": "Test: GCC x86 Debug",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/test.ps1",
-                "-Compiler", "clang",
-                "-Configuration", "Debug"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Debug"
             ],
-            "dependsOn": "Build: Clang Debug",
+            "dependsOn": "Build: GCC x86 Debug",
             "problemMatcher": [],
-            "detail": "Test Clang Debug configuration"
+            "detail": "Test GCC x86 Debug configuration"
         },
-
-        // Test Clang Release
         {
-            "label": "Test: Clang Release",
+            "label": "Test: GCC x86 Release",
             "type": "process",
             "command": "powershell.exe",
             "args": [
                 "-NoProfile",
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/scripts/test.ps1",
-                "-Compiler", "clang",
-                "-Configuration", "Release"
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "gcc",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Release"
             ],
-            "dependsOn": "Build: Clang Release",
+            "dependsOn": "Build: GCC x86 Release",
             "problemMatcher": [],
-            "detail": "Test Clang Release configuration"
+            "detail": "Test GCC x86 Release configuration"
         },
-
-        // Test all configurations
+        {
+            "label": "Test: Clang x64 Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Debug"
+            ],
+            "dependsOn": "Build: Clang x64 Debug",
+            "problemMatcher": [],
+            "detail": "Test Clang x64 Debug configuration"
+        },
+        {
+            "label": "Test: Clang x64 Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x64",
+                "-Configuration",
+                "Release"
+            ],
+            "dependsOn": "Build: Clang x64 Release",
+            "problemMatcher": [],
+            "detail": "Test Clang x64 Release configuration"
+        },
+        {
+            "label": "Test: Clang x86 Debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Debug"
+            ],
+            "dependsOn": "Build: Clang x86 Debug",
+            "problemMatcher": [],
+            "detail": "Test Clang x86 Debug configuration"
+        },
+        {
+            "label": "Test: Clang x86 Release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/test.ps1",
+                "-Compiler",
+                "clang",
+                "-Architecture",
+                "x86",
+                "-Configuration",
+                "Release"
+            ],
+            "dependsOn": "Build: Clang x86 Release",
+            "problemMatcher": [],
+            "detail": "Test Clang x86 Release configuration"
+        },
         {
             "label": "Test: All",
             "dependsOn": [
-                "Test: GCC Debug",
-                "Test: GCC Release",
-                "Test: Clang Debug",
-                "Test: Clang Release"
+                "Test: GCC x64 Debug",
+                "Test: GCC x64 Release",
+                "Test: GCC x86 Debug",
+                "Test: GCC x86 Release",
+                "Test: Clang x64 Debug",
+                "Test: Clang x64 Release",
+                "Test: Clang x86 Debug",
+                "Test: Clang x86 Release"
             ],
             "dependsOrder": "sequence",
             "problemMatcher": [],
-            "detail": "Test all compiler configurations"
+            "detail": "Build and test all eight configurations"
         }
     ],
-
     "inputs": [
         {
             "id": "compiler",
@@ -244,6 +466,16 @@
                 "clang"
             ],
             "default": "gcc"
+        },
+        {
+            "id": "architecture",
+            "type": "pickString",
+            "description": "Select architecture",
+            "options": [
+                "x64",
+                "x86"
+            ],
+            "default": "x64"
         },
         {
             "id": "configuration",

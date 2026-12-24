@@ -2,6 +2,9 @@ param(
     [ValidateSet("gcc", "clang")]
     [string]$Compiler = "gcc",
 
+    [ValidateSet("x86", "x64")]
+    [string]$Architecture = "x64",
+
     [ValidateSet("Debug", "Release")]
     [string]$Configuration = "Debug"
 )
@@ -14,7 +17,7 @@ $DataDir = Join-Path $ProjectDir "data"
 $BuildDir = Join-Path $ProjectDir "build"
 
 $Executable = Join-Path $BuildDir `
-    "$Compiler/x64/$Configuration/MarkdownParser.exe"
+    "$Compiler/$Architecture/$Configuration/MarkdownParser.exe"
 
 if (!(Test-Path -LiteralPath $Executable -PathType Leaf))
 {
@@ -273,7 +276,7 @@ Write-Host ""
 Write-Host "========================================"
 Write-Host "Project:       MarkdownParser"
 Write-Host "Compiler:      $Compiler"
-Write-Host "Architecture:  x64"
+Write-Host "Architecture:  $Architecture"
 Write-Host "Configuration: $Configuration"
 Write-Host "========================================"
 Write-Host ""

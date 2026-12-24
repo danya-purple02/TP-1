@@ -1,13 +1,11 @@
-#include "Document.hpp"
+#include "loadtime/Document.hpp"
 
-#include <fstream>
 #include <ios>
 #include <utility>
 
 Document::Document(const std::string& filePath)
+    : file(filePath, std::ios::binary)
 {
-    std::ifstream file(filePath, std::ios::binary);
-
     if (!file.is_open())
     {
         throw std::ios_base::failure("Failed to open document: " + filePath);
