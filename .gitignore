@@ -37,3 +37,12 @@ compile_commands.json
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+
+# Manually generated test directories
+/data/concurrency/
+/data/errors/
+/data/stress/
+/data/path with spaces/
+/data/unicode/
+/data/кириллица/

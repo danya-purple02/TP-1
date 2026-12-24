@@ -82,7 +82,9 @@ function Invoke-Parser
     $StartInfo = New-Object System.Diagnostics.ProcessStartInfo
 
     $StartInfo.FileName = $ExecutablePath
-    $StartInfo.Arguments = $Arguments -join " "
+    $StartInfo.Arguments = (
+        $Arguments | ForEach-Object { '"' + $_ + '"' }
+    ) -join " "
     $StartInfo.WorkingDirectory = $ProjectDir
 
     $StartInfo.UseShellExecute = $false
@@ -204,6 +206,39 @@ function Test-Case
     return $false
 }
 
+# Format a complete document output.
+function Format-Document
+{
+    param(
+        [string]$Name,
+        [string[]]$Elements = @()
+    )
+
+    "=== Document: $Name ==="
+
+    foreach ($Element in $Elements)
+    {
+        $Element
+    }
+
+    ""
+}
+
+# Format processing statistics.
+function Format-Summary
+{
+    param(
+        [int]$Processed,
+        [int]$Succeeded,
+        [int]$Failed
+    )
+
+    "=== Summary ==="
+    "Processed: $Processed"
+    "Succeeded: $Succeeded"
+    "Failed: $Failed"
+}
+
 # Expected test results
 $Tests = [ordered]@{
 
@@ -314,79 +349,95 @@ Write-Host "========================================"
 Write-Host ""
 
 # Functional testing
-foreach ($Test in $Tests.GetEnumerator())
-{
-    $FileName = $Test.Key
-    $FilePath = Join-Path $DataDir $FileName
 
-    if (!(Test-Path -LiteralPath $FilePath -PathType Leaf))
+# Create an isolated directory for functional tests.
+$TestRoot = Join-Path ([System.IO.Path]::GetTempPath()) `
+    ("MarkdownParser-" + [guid]::NewGuid().ToString("N"))
+
+try
+{
+    New-Item -ItemType Directory -Path $TestRoot | Out-Null
+
+    # Preserve the original Markdown test cases.
+    foreach ($Test in $Tests.GetEnumerator())
     {
-        Write-Host "[FAIL] Missing test file: $FileName" -ForegroundColor Red
-        $Failed++
-        continue
+        $FileName = $Test.Key
+        $FilePath = Join-Path $DataDir $FileName
+        $CaseDir = Join-Path $TestRoot $FileName
+
+        New-Item -ItemType Directory -Path $CaseDir | Out-Null
+
+        Copy-Item -LiteralPath $FilePath -Destination $CaseDir
+
+        $Expected = @(
+            Format-Document -Name $FileName -Elements $Test.Value
+            Format-Summary -Processed 1 -Succeeded 1 -Failed 0
+        )
+
+        if (Test-Case -Name $FileName `
+            -Arguments @($CaseDir) -Expected $Expected)
+        {
+            $Passed++
+        }
+        else
+        {
+            $Failed++
+        }
     }
 
-    $Success = Test-Case `
-        -Name $FileName `
-        -Arguments @("data/$FileName") `
-        -Expected $Test.Value
+    # Validate command-line and directory errors.
+    $ArgumentTests = @(
+        @{
+            Name = "Missing directory"
+            Arguments = @((Join-Path $TestRoot "missing"))
+            Code = 2
+            Prefix = "Directory error:"
+        },
+        @{
+            Name = "File instead of directory"
+            Arguments = @((Join-Path $DataDir "headings.md"))
+            Code = 2
+            Prefix = "Directory error:"
+        },
+        @{
+            Name = "Missing argument"
+            Arguments = @()
+            Code = 1
+            Prefix = "Usage:"
+        },
+        @{
+            Name = "Too many arguments"
+            Arguments = @("data", "data")
+            Code = 1
+            Prefix = "Usage:"
+        }
+    )
 
-    if ($Success)
+    foreach ($Case in $ArgumentTests)
     {
-        $Passed++
+        if (Test-Case -Name $Case.Name `
+            -Arguments $Case.Arguments `
+            -ExpectedExitCode $Case.Code `
+            -ErrorPrefix $Case.Prefix)
+        {
+            $Passed++
+        }
+        else
+        {
+            $Failed++
+        }
     }
-    else
+
+    # Concurrent document processing tests.
+    . (Join-Path $PSScriptRoot "test_concurrency.ps1")
+    Invoke-ConcurrencyTests
+}
+finally
+{
+    if (Test-Path -LiteralPath $TestRoot)
     {
-        $Failed++
+        Remove-Item -LiteralPath $TestRoot -Recurse -Force
     }
-}
-
-# Test missing document
-$MissingFile = "data/__missing_test_file__.md"
-
-if (Test-Path -LiteralPath (Join-Path $ProjectDir $MissingFile))
-{
-    throw "The missing-file test path already exists."
-}
-
-if (Test-Case `
-    -Name "Missing document" `
-    -Arguments @($MissingFile) `
-    -ExpectedExitCode 2 `
-    -ErrorPrefix "Failed to open document:")
-{
-    $Passed++
-}
-else
-{
-    $Failed++
-}
-
-# Test missing argument
-if (Test-Case `
-    -Name "Missing argument" `
-    -ExpectedExitCode 1 `
-    -ErrorPrefix "Usage:")
-{
-    $Passed++
-}
-else
-{
-    $Failed++
-}
-
-# Test excessive arguments
-if (Test-Case `
-    -Name "Too many arguments" `
-    -Arguments @("data/example.md", "data/headings.md") `
-    -ExpectedExitCode 1 `
-    -ErrorPrefix "Usage:")
-{
-    $Passed++
-}
-else
-{
-    $Failed++
 }
 
 # DLL-specific testing
